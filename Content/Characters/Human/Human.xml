@@ -172,7 +172,7 @@
 			<sound file="%ModDir%/Content/Sounds/female_fire19.ogg" range="1250" volume="1.2" />
 			<sound file="%ModDir%/Content/Sounds/female_fire20.ogg" range="1250" volume="1.2" />
 		</StatusEffect>
-		<health Vitality="100" DoesBleed="True" CrushDepth="6000" UseHealthWindow="True" BleedingReduction="0" BurnReduction="0.075" ConstantHealthRegeneration="0" HealthRegenerationWhenEating="0" StunImmunity="False" PoisonImmunity="False" ApplyAfflictionColors="True">
+		<health Vitality="100" DoesBleed="True" AllowSeveringLegs="true" CrushDepth="6000" UseHealthWindow="True" BleedingReduction="0" BurnReduction="0.075" ConstantHealthRegeneration="0" HealthRegenerationWhenEating="0" StunImmunity="False" PoisonImmunity="False" ApplyAfflictionColors="True">
 			<MedUISilhouette texture="Content/UI/Health/MedUI_Silhouette.png" columns="8" rows="2" sourcerect="0,0,1008,748" />
 			<MedUIExtra texture="Content/UI/Health/MedUIExtra.png" columns="4" rows="4" sourcerect="0,0,1024,1024" />
 			<Limb name="Head">
@@ -206,7 +206,12 @@
 				<VitalityMultiplier type="damage" multiplier="0.5" />
 			</Limb>
 		</health>
-		<inventory arrowslot="9" Slots="Card, Headset, Head, InnerClothes, OuterClothes, LeftHand, RightHand, Bag, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, HealthInterface" AccessibleWhenAlive="True" Commonness="1" />
+		<inventory arrowslot="9" Slots="Card, Headset, Head, InnerClothes, OuterClothes, LeftHand, RightHand, Bag, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, HealthInterface, RightHandProsthetic, LeftHandProsthetic, RightLegProsthetic, LeftLegProsthetic" AccessibleWhenAlive="True" Commonness="1" />
+		<StatusEffect type="OnDeconstructed" target="Character">
+			<SpawnItem identifiers="humanmeat" spawnposition="ThisInventory" count="1" probability="1" />
+			<SpawnItem identifiers="poop" spawnposition="ThisInventory" count="2" probability="0.5" />
+			<SpawnItem identifiers="antibloodloss2" spawnposition="ThisInventory" count="1" probability="0.6" />
+		</StatusEffect>
 		<Heads>
 			<Head tags="head1,male" sheetindex="0,0" />
 			<Head tags="head2,male" sheetindex="1,0" />
