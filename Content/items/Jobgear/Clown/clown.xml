@@ -15,6 +15,7 @@
       </Price>
       <PreferredContainer primary="outpostcrewcabinet" amount="1" spawnprobability="0.02" />
       <PreferredContainer primary="crewcab" />
+      <PreferredContainer secondary="outpoststoragecab" />
       <Sprite name="Clown Mask" texture="%ModDir%/Content/Items/Jobgear/headgears.png" depth="0.6" sourcerect="414,318,89,71" origin="0.5,0.5" scale="0.5" />
       <Body width="40" radius="30" density="15" />
       <Deconstruct time="10">
@@ -22,7 +23,7 @@
       </Deconstruct>
       <Wearable limbtype="Head" slots="Any,Head" msg="ItemMsgPickUpSelect">
         <sprite name="Clown Mask Wearable" texture="%ModDir%/Content/Items/Jobgear/headgears.png" limb="Head" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" scale="0.75" sourcerect="414,318,89,71" origin="0.5,0.656" />
-        <StatusEffect statuseffectstatuseffecttags="clown" type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" />
+        <StatusEffect statuseffecttags="clown" type="OnWearing" target="Character" HideFace="true" duration="0.1" stackable="false" />
       </Wearable>
     </Item>
     <!-- 小丑服 -->
@@ -39,6 +40,7 @@
       </Price>
       <PreferredContainer primary="outpostcrewcabinet" amount="1" spawnprobability="0.02" />
       <PreferredContainer primary="crewcab" />
+      <PreferredContainer secondary="outpoststoragecab" />
       <InventoryIcon name="Clown Costume Icon" texture="Content/Items/InventoryIconAtlas.png" sourcerect="384,448,64,64" origin="0.5,0.5" />
       <Sprite name="Clown Costume" texture="Content/Items/Jobgear/MiscJobGear.png" sourcerect="247,14,117,55" depth="0.6" origin="0.5,0.5" />
       <Body width="180" height="50" density="15" friction="0.8" restitution="0.01" />
@@ -78,6 +80,7 @@
       </Price>
       <PreferredContainer primary="wreckstoragecab" spawnprobability="0.01" />
       <PreferredContainer primary="crewcab" />
+      <PreferredContainer secondary="outpoststoragecab" />
       <Sprite name="Clown Mask" texture="%ModDir%/Content/Items/Jobgear/headgears.png" depth="0.6" sourcerect="510,200,80,100" origin="0.5,0.5" scale="0.5" />
       <Body width="40" radius="30" density="15" />
       <InventoryIcon texture="%ModDir%/Content/Items/Jobgear/headgears.png" sourcerect="510,200,80,100" />
@@ -98,8 +101,11 @@
         <Containable Items="electriciansgoggles">
           <StatusEffect type="OnInserted" target="This" targetitemcomponent="StatusHUD" drawhudwhenequipped="true" overlaycolor="0,20,0,50" debugwiring="true" />
         </Containable>
-        <Containable items="healthscanner,thermalgoggles,electriciansgoggles">
-          <StatusEffect type="OnRemoved" target="This" targetitemcomponent="StatusHUD" drawhudwhenequipped="false" overlaycolor="0,0,0,0" thermalgoggles="false" showtexts="false" showdeadcharacters="false" debugwiring="false" />
+        <Containable Items="plantergoggles">
+          <StatusEffect type="OnInserted" target="This" targetitemcomponent="StatusHUD" drawhudwhenequipped="true" overlaycolor="0,20,0,50" showplantinfo="true" />
+        </Containable>
+        <Containable items="healthscanner,thermalgoggles,electriciansgoggles,plantergoggles">
+          <StatusEffect type="OnRemoved" target="This" targetitemcomponent="StatusHUD" drawhudwhenequipped="false" overlaycolor="0,0,0,0" thermalgoggles="false" showtexts="false" showdeadcharacters="false" debugwiring="false" showplantinfo="false" />
         </Containable>
         <SlotIcon slotindex="0" texture="%ModDir:2850994195%/Content/items/weapons/Waifu_UI.png" sourcerect="120,0,120,120" origin="0.5,0.5" />
       </ItemContainer>
@@ -110,6 +116,7 @@
       <Price baseprice="40" sold="false" canbespecial="false" />
       <PreferredContainer primary="wreckstoragecab" spawnprobability="0.01" />
       <PreferredContainer primary="crewcab" />
+      <PreferredContainer secondary="outpoststoragecab" />
       <InventoryIcon name="Clown Costume Icon" texture="Content/Items/InventoryIconAtlas2.png" sourcerect="320,384,64,64" origin="0.5,0.5" />
       <Sprite name="Clown Costume" texture="Content/Items/Jobgear/MiscJobGear.png" sourcerect="769,74,118,72" depth="0.6" origin="0.5,0.5" />
       <Body width="180" height="50" density="15" friction="0.8" restitution="0.01" />

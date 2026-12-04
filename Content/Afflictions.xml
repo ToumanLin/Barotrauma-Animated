@@ -77,5 +77,161 @@
       </PeriodicEffect>
       <icon texture="Content/UI/CommandUIAtlas.png" sourcerect="896,896,128,128" origin="0,0" />
     </Affliction>
+    <Affliction
+      name=""
+      identifier="amputationtrauma"
+      description=""
+      type="debuff"
+      limbspecific="false"
+      indicatorlimb="Torso"
+      maxstrength="100"
+      affectmachines="false"
+      karmachangeonapplied="0"
+      iconcolors="255,178,102,255;255,140,26,255;204,85,0,255">
+
+      <icon texture="Content/UI/TalentsIcons4.png" sourcerect="768,384,128,128" color="255,178,102,255" origin="0,0"/>
+
+      <Effect minstrength="0" maxstrength="10"
+          strengthchange="-0.5" />
+      <Effect minstrength="10" maxstrength="100"
+          strengthchange="-0.5"
+          minspeedmultiplier="0.85"
+          maxspeedmultiplier="0.5"
+          minvitalitydecrease="0"
+          maxvitalitydecrease="55"
+          minscreendistort="0.4"
+          maxscreendistort="0.4"
+          minradialdistort="0.3"
+          maxradialdistort="0.3"
+          minchromaticaberration="0.7"
+          maxchromaticaberration="0.7"
+          screeneffectfluctuationfrequency="0.4" />
+
+      <!-- Higher-frequency pain effects while amputation is ongoing -->
+      <PeriodicEffect mininterval="0.3" maxinterval="0.7" minstrength="10" maxstrength="100">
+        <!-- <StatusEffect target="Character" comparison="and">
+          <Conditional ishuman="true" />
+          <Conditional hasspecifiertag="male" />
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="gt 0" />
+          <Conditional incrementalstun="lt 10" />
+          <Sound file="Content/Characters/Human/male_damage1.ogg" selectionmode="Random" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage2.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage3.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage4.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage5.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage6.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage7.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage8.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage9.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage10.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage11.ogg" range="400" volume="0.8" />
+        </StatusEffect> -->
+        <StatusEffect target="Character" comparison="and">
+          <Conditional ishuman="true" />
+          <!-- <Conditional hasspecifiertag="female" /> -->
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="gt 0" />
+          <Conditional incrementalstun="lt 10" />
+          <sound file="%ModDir%/Content/Sounds/female_damage1.ogg" selectionmode="Random" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage2.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage3.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage4.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage5.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage6.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage7.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage8.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage9.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage10.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage11.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage12.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage13.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage14.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage15.ogg" range="400" volume="0.8" />
+        </StatusEffect>
+        <StatusEffect target="Character" comparison="and" duration="0.1">
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="gt 0" />
+          <Conditional incrementalstun="lt 10" />
+          <TriggerAnimation Type="Walk" filename="Spasm" priority="10" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="Run" filename="SpasmRun" priority="10" ExpectedSpecies="Human" />
+        </StatusEffect>
+      </PeriodicEffect>
+
+      <!-- Post-procedure slower-frequency pain effects -->
+      <PeriodicEffect mininterval="2" maxinterval="5" minstrength="20" maxstrength="100">
+        <!-- <StatusEffect target="Character" comparison="and">
+          <Conditional ishuman="true" />
+          <Conditional hasspecifiertag="male" />
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="lte 0" />
+          <Conditional incrementalstun="lt 10" />
+          <Sound file="Content/Characters/Human/male_damage1.ogg" selectionmode="Random" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage2.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage3.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage4.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage5.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage6.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage7.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage8.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage9.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage10.ogg" range="400" volume="0.8" />
+          <Sound file="Content/Characters/Human/male_damage11.ogg" range="400" volume="0.8" />
+        </StatusEffect> -->
+        <StatusEffect target="Character" comparison="and">
+          <Conditional ishuman="true" />
+          <!-- <Conditional hasspecifiertag="female" /> -->
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="lte 0" />
+          <Conditional incrementalstun="lt 10" />
+          <sound file="%ModDir%/Content/Sounds/female_damage1.ogg" selectionmode="Random" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage2.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage3.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage4.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage5.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage6.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage7.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage8.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage9.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage10.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage11.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage12.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage13.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage14.ogg" range="400" volume="0.8" />
+          <sound file="%ModDir%/Content/Sounds/female_damage15.ogg" range="400" volume="0.8" />
+        </StatusEffect>
+        <StatusEffect target="Character" comparison="and" duration="0.1">
+          <Conditional IsIncapacitated="false" />
+          <Conditional stun="lt 10" />
+          <Conditional amputation="lte 0" />
+          <Conditional incrementalstun="lt 10" />
+          <TriggerAnimation Type="Walk" filename="Spasm" priority="10" ExpectedSpecies="Human" />
+          <TriggerAnimation Type="Run" filename="SpasmRun" priority="10" ExpectedSpecies="Human" />
+        </StatusEffect>
+      </PeriodicEffect>
+
+      <PeriodicEffect mininterval="1" maxinterval="1" minstrength="20" maxstrength="100">
+        <StatusEffect target="Character" comparison="and">
+          <Conditional stun="gt 10" />
+          <ReduceAffliction identifier="amputationtrauma" amount="3" />
+        </StatusEffect>
+        <StatusEffect target="Character" comparison="and">
+          <Conditional incrementalstun="gt 10" />
+          <Conditional stun="lte 10" />
+          <ReduceAffliction identifier="amputationtrauma" amount="3" />
+        </StatusEffect>
+        <StatusEffect target="Character" comparison="and">
+          <Conditional IsIncapacitated="true" />
+          <Conditional stun="lte 10" />
+          <Conditional incrementalstun="lte 10" />
+          <ReduceAffliction identifier="amputationtrauma" amount="3" />
+        </StatusEffect>
+      </PeriodicEffect>
+    </Affliction>
   </Afflictions>
 </Override>

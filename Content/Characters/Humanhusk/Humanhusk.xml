@@ -1,19 +1,24 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Override>
+﻿<Override>
   <Character speciesname="Humanhusk" displayname="" husk="True" humanoid="True" nonhuskedspecies="human" caninteract="True" hasinfo="True" usehuskappendage="True" needsair="False" specifiertags="true" canspeak="False" canclimb="True" ForceSlowClimbing="True" blooddecal="blood" group="husk" speciestranslationoverride="" needswater="False" noise="100" visibility="100" bleedparticleair="blooddrop" bleedparticlewater="waterblood" bleedparticlemultiplier="1" eatingspeed="10" pathfinderpriority="1" hideinsonar="False" hideinthermalgoggles="True" sonardisruption="0" disabledistance="25000" despawncontainer="despawncontainer">
 
     <ragdolls folder="default" />
     <animations folder="Content/Characters/Humanhusk/Animations" />
 
     <huskappendage affliction="huskinfection" path="Content/Characters/Humanhusk/Huskappendage.xml" />
-    <huskappendage affliction="husksymbiosis" path="Content/Characters/Humanhusk/Huskappendagesymbiosis.xml" />
+    <huskappendage affliction="husksymbiosis" path="Content/Characters/Humanhusk/Huskappendagesymbiosis.xml" onlyfromafflictions="true" />
     <huskappendage affliction="naturalmeleeweapon" path="Content/Characters/Humanhusk/Mudraptorbeak.xml" onlyfromafflictions="true" />
     <huskappendage affliction="naturalrangedweapon" path="Content/Characters/Humanhusk/Spinelingspine.xml" onlyfromafflictions="true" />
 
     <bloodemitter particle="blood" particleamount="5" anglemin="0" anglemax="0" scalemin="1" scalemax="1" velocitymin="0" velocitymax="0" emitinterval="0" particlespersecond="0" highqualitycollisiondetection="False" copyentityangle="False" />
     <bloodemitter particle="waterblood" particleamount="1" anglemin="0" anglemax="0" scalemin="1" scalemax="1" velocitymin="0" velocitymax="0" emitinterval="0" particlespersecond="0" highqualitycollisiondetection="False" copyentityangle="False" />
 
-    <health usehealthwindow="True" vitality="100" crushdepth="6000" doesbleed="True" bleedingreduction="10" burnreduction="0" constanthealthregeneration="1" healthregenerationwheneating="0" applyafflictioncolors="true" poisonvulnerability="0.5">
+    <StatusEffect type="OnDeconstructed" target="Character">
+      <SpawnItem identifiers="humanmeat" spawnposition="ThisInventory" count="1" probability="0.5" />
+      <SpawnItem identifiers="calcium" spawnposition="ThisInventory" count="1" probability="0.5" />
+      <SpawnItem identifiers="antibloodloss2" spawnposition="ThisInventory" count="1" probability="0.1" />
+      <SpawnItem identifiers="huskeggsbasic" spawnposition="ThisInventory" count="1" probability="0.03" />
+    </StatusEffect>
+    <health usehealthwindow="True" vitality="100" crushdepth="6000" AllowSeveringLegs="true" doesbleed="True" bleedingreduction="10" burnreduction="0.1" constanthealthregeneration="1" healthregenerationwheneating="0" applyafflictioncolors="true" poisonvulnerability="0.5">
       <MedUISilhouette texture="Content/UI/Health/MedUI_Silhouette.png" columns="8" rows="2" sourcerect="0,0,1008,748" />
       <MedUIExtra texture="Content/UI/Health/MedUIExtra.png" columns="4" rows="4" sourcerect="0,0,1024,1024" />
       <Limb name="Head">
@@ -84,7 +89,8 @@
       <target tag="huskinfected" state="Idle" priority="0" ignoreinside="True" ignoreoutside="True" ignoreifnotinsamesub="True" ignoreincapacitated="True" threshold="1" />
     </ai>
 
-    <inventory arrowslot="9" slots="Card, Headset, Head, InnerClothes, OuterClothes, LeftHand, RightHand, Bag, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, HealthInterface" accessiblewhenalive="True" commonness="1" />
+    <inventory arrowslot="9" accessiblewhenalive="True" commonness="1"
+    Slots="Card, Headset, Head, InnerClothes, OuterClothes, LeftHand, RightHand, Bag, Any, Any, Any, Any, Any, Any, Any, Any, Any, Any, HealthInterface, RightHandProsthetic, LeftHandProsthetic, RightLegProsthetic, LeftLegProsthetic" />
 
     <names path="Content/Characters/Human/names.xml" />
 

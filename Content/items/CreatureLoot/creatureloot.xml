@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Items>
   <Override>
-    <!-- 迅猛龙甲 -->
+    <!-- 迅猛龙甲:设计与原版不同，抗性可以作用于全身，出于平衡性考虑，降低整体抗性 -->
     <Item name="" identifier="mudraptorshell" category="Equipment" tags="smallitem,clothing" impactsoundtag="impact_metal_light" scale="0.5" allowasextracargo="true">
+      <Upgrade gameversion="0.10.0.0" scale="0.5" />
       <Price baseprice="1" sold="false" canbespecial="false" />
       <PreferredContainer primary="locker" />
       <Sprite name="mudraptorshell Item" texture="%ModDir%/Content/Items/CreatureLoot/mudraptorshell_Item.png" sourcerect="0,0,160,128" depth="0.55" origin="0.5,0.5" />
@@ -26,9 +27,9 @@
         <sprite name="mudraptorshell Right Shoe" texture="%ModDir%/Content/Items/CreatureLoot/mudraptorshell.png" limb="RightFoot" sound="footstep_armor_heavy" hidelimb="true" inherittexturescale="true" hideotherwearables="true" inheritorigin="true" inheritsourcerect="true" />
         <damagemodifier afflictiontypes="burn" armorsector="0.0,360.0" damagemultiplier="0.9" />
         <damagemodifier afflictiontypes="stun" armorsector="0.0,360.0" damagemultiplier="0.6" />
-        <damagemodifier afflictionidentifiers="blunttrauma,gunshotwound,lacerations" armorsector="0.0,360.0" damagemultiplier="0.2" damagesound="LimbArmor" deflectprojectiles="true" />
-        <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.1" damagesound="LimbArmor" />
-        <damagemodifier afflictiontypes="bleeding" armorsector="0.0,360.0" damagemultiplier="0.1" damagesound="LimbArmor" deflectprojectiles="true" />
+        <damagemodifier afflictionidentifiers="blunttrauma,gunshotwound,lacerations" armorsector="0.0,360.0" damagemultiplier="0.5" damagesound="LimbArmor" deflectprojectiles="true" />
+        <damagemodifier afflictionidentifiers="bitewounds" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" />
+        <damagemodifier afflictiontypes="bleeding" armorsector="0.0,360.0" damagemultiplier="0.35" damagesound="LimbArmor" deflectprojectiles="true" />
         <StatusEffect type="OnWearing" target="Character" SpeedMultiplier="0.7" setvalue="true" disabledeltatime="true" />
       </Wearable>
     </Item>
